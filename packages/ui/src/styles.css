@@ -1,0 +1,244 @@
+/*
+ * AETHER UI. Every value comes from @aether/design-tokens: import
+ * `@aether/design-tokens/tokens.css` before this file.
+ */
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--ae-color-canvas);
+  color: var(--ae-color-text-primary);
+  font-family: var(--ae-font-family);
+  font-size: var(--ae-type-body-size);
+  line-height: var(--ae-type-body-line);
+  font-synthesis: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ae-color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* ---------- Canvas: warm light low on the left, cool light high on the right ---------- */
+
+.ae-canvas {
+  min-height: 100vh;
+  background:
+    radial-gradient(70% 60% at 8% 100%, var(--ae-color-canvas-glow-warm), transparent 72%),
+    radial-gradient(55% 55% at 96% 0%, var(--ae-color-canvas-glow-cool), transparent 72%),
+    var(--ae-color-canvas);
+  background-attachment: fixed;
+}
+
+/* ---------- Type ---------- */
+
+.ae-text-display {
+  font-size: var(--ae-type-display-size);
+  line-height: var(--ae-type-display-line);
+  font-weight: var(--ae-type-display-weight);
+  letter-spacing: var(--ae-type-display-tracking);
+}
+
+.ae-text-headline {
+  font-size: var(--ae-type-headline-size);
+  line-height: var(--ae-type-headline-line);
+  font-weight: var(--ae-type-headline-weight);
+  letter-spacing: var(--ae-type-headline-tracking);
+}
+
+.ae-text-title {
+  font-size: var(--ae-type-title-size);
+  line-height: var(--ae-type-title-line);
+  font-weight: var(--ae-type-title-weight);
+  letter-spacing: var(--ae-type-title-tracking);
+}
+
+.ae-text-body {
+  font-size: var(--ae-type-body-size);
+  line-height: var(--ae-type-body-line);
+  font-weight: var(--ae-type-body-weight);
+}
+
+.ae-text-body-strong {
+  font-size: var(--ae-type-body-strong-size);
+  line-height: var(--ae-type-body-strong-line);
+  font-weight: var(--ae-type-body-strong-weight);
+}
+
+.ae-text-caption {
+  font-size: var(--ae-type-caption-size);
+  line-height: var(--ae-type-caption-line);
+  font-weight: var(--ae-type-caption-weight);
+  letter-spacing: var(--ae-type-caption-tracking);
+}
+
+.ae-text-secondary {
+  color: var(--ae-color-text-secondary);
+}
+
+.ae-text-numeric {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Glass ---------- */
+
+.ae-glass {
+  background: var(--ae-glass-fill);
+  -webkit-backdrop-filter: var(--ae-glass-backdrop);
+  backdrop-filter: var(--ae-glass-backdrop);
+  border: 1px solid var(--ae-color-glass-border);
+  color: var(--ae-color-text-primary);
+}
+
+.ae-glass--panel {
+  border-radius: var(--ae-radius-panel);
+  padding: var(--ae-space-6);
+  box-shadow:
+    inset 0 1px 0 var(--ae-color-glass-highlight),
+    var(--ae-shadow-panel);
+}
+
+.ae-glass--card {
+  border-radius: var(--ae-radius-card);
+  padding: var(--ae-space-5);
+  box-shadow: inset 0 1px 0 var(--ae-color-glass-highlight);
+}
+
+/* ---------- Button ---------- */
+
+.ae-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--ae-min-target);
+  padding: 0 var(--ae-space-5);
+  border: 1px solid transparent;
+  border-radius: var(--ae-radius-control);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--ae-duration-fast) var(--ae-easing-standard),
+    border-color var(--ae-duration-fast) var(--ae-easing-standard);
+}
+
+.ae-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.ae-button--primary {
+  background: var(--ae-color-accent);
+  color: var(--ae-color-on-accent);
+}
+
+.ae-button--primary:hover:not(:disabled) {
+  background: var(--ae-color-accent-strong);
+}
+
+.ae-button--quiet {
+  background: transparent;
+  border-color: var(--ae-color-control-border);
+  color: var(--ae-color-text-primary);
+}
+
+.ae-button--quiet:hover:not(:disabled) {
+  background: var(--ae-color-separator);
+}
+
+/* ---------- Segmented control ---------- */
+
+.ae-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--ae-space-1);
+  padding: 3px;
+  border: 1px solid var(--ae-color-control-border);
+  border-radius: calc(var(--ae-radius-control) + 4px);
+}
+
+.ae-segmented__option {
+  flex: 1 1 auto;
+  min-height: calc(var(--ae-min-target) - 8px);
+  padding: 0 var(--ae-space-4);
+  border: 0;
+  border-radius: var(--ae-radius-control);
+  background: transparent;
+  color: var(--ae-color-text-primary);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--ae-duration-base) var(--ae-easing-standard),
+    color var(--ae-duration-base) var(--ae-easing-standard);
+}
+
+.ae-segmented__option:hover {
+  background: var(--ae-color-separator);
+}
+
+.ae-segmented__option[aria-checked='true'] {
+  background: var(--ae-color-accent);
+  color: var(--ae-color-on-accent);
+  font-weight: 600;
+}
+
+/* ---------- Setting row ---------- */
+
+/*
+ * Text above, control below. Labels differ a lot in length between languages,
+ * so a side-by-side layout would wrap some rows and not others.
+ */
+.ae-setting {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ae-space-4);
+  padding: var(--ae-space-5) 0;
+  border-top: 1px solid var(--ae-color-separator);
+}
+
+.ae-setting:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.ae-setting__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ae-space-1);
+  max-width: 34rem;
+}
+
+.ae-setting__control {
+  display: flex;
+  max-width: 100%;
+}
+
+/* A person can ask for high contrast without changing any AETHER setting. */
+@media (forced-colors: active) {
+  .ae-segmented__option[aria-checked='true'] {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}
