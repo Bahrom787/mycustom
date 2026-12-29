@@ -1,0 +1,12 @@
+packages:
+  - apps/desktop
+  - packages/*
+
+# esbuild (used by tsx) downloads its platform binary in a postinstall script.
+onlyBuiltDependencies:
+  - esbuild
+
+# eslint-plugin-jsx-a11y has not widened its peer range to ESLint 10 yet; it works with it.
+peerDependencyRules:
+  allowedVersions:
+    'eslint-plugin-jsx-a11y>eslint': '10'
