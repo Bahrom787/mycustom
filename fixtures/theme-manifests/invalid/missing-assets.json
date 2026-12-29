@@ -1,0 +1,27 @@
+{
+  "format": "aether.theme",
+  "formatVersion": 1,
+  "id": "3f1c2a54-9b7e-4d0a-8c11-5e6f7a8b9c0d",
+  "version": "1.0.0",
+  "name": {
+    "en": "Quiet Morning"
+  },
+  "author": {
+    "name": "AETHER"
+  },
+  "license": "CC0-1.0",
+  "category": "minimalism",
+  "platforms": ["windows"],
+  "appearance": "light",
+  "palette": {
+    "accent": "#FFB14A",
+    "background": "#E9EDF4",
+    "surface": "#FFFFFF",
+    "text": "#0E1320"
+  },
+  "wallpaper": {
+    "kind": "static",
+    "asset": "assets/wallpaper.png",
+    "fit": "cover"
+  }
+}
