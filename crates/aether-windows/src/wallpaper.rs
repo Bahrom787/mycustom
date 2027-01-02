@@ -61,6 +61,8 @@ impl WindowsDesktop {
     }
 }
 
+// Taken by value so it can be passed straight to `map_err`.
+#[allow(clippy::needless_pass_by_value)]
 fn desktop_error(error: windows::core::Error) -> Error {
     Error::Desktop(format!("{} ({:#010x})", error.message(), error.code().0))
 }
