@@ -3,9 +3,9 @@
 Персонализация Windows и iPhone: обои, виджеты, иконки, курсоры и темы в одном стиле на обоих
 устройствах. Два нативных приложения с общим форматом тем.
 
-> **Состояние: этап 1 из 10.** Готов фундамент: монорепозиторий, дизайн-система, формат тем и
-> окно приложения с настройками собственного оформления. Рабочий стол приложение пока не меняет.
-> Подробно — в [ROADMAP.md](ROADMAP.md).
+> **Состояние: этап 2 из 10.** Приложение для Windows ставит статические обои из своей
+> библиотеки на все мониторы или на один и возвращает исходные обои одной кнопкой. Подробно —
+> в [ROADMAP.md](ROADMAP.md).
 
 ## Документы
 
@@ -48,7 +48,9 @@ apps/desktop          Windows-приложение: React + Tauri 2
 apps/ios/AetherKit    Swift-пакет iOS-приложения
 apps/ios/AetherApp    Приложение для iPhone и iPad (SwiftUI)
 packages/             design-tokens, ui, i18n, theme-format
+crates/aether-core    Библиотека обоев, SQLite, обратимые изменения рабочего стола
 crates/aether-theme   Валидатор тем на Rust
+crates/aether-windows Обои через IDesktopWallpaper
 fixtures/             Общие примеры тем для TypeScript, Rust и Swift
 docs/                 Документация
 ```
@@ -61,6 +63,6 @@ docs/                 Документация
 ---
 
 **English.** AETHER Custom personalizes Windows and iPhone with one theme format shared by two
-native apps. The project is at stage 1 of 10: the monorepo, design system, theme format and the
-app window with its own appearance settings are in place; it does not change the desktop yet.
+native apps. The project is at stage 2 of 10: the Windows app sets static wallpapers from its own library on
+all monitors or one, and restores the original wallpaper with one button.
 Documentation is in Russian; the interface ships in Russian and English.

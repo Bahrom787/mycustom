@@ -1,9 +1,9 @@
 [workspace]
 resolver = "2"
-members = ["crates/aether-theme", "apps/desktop/src-tauri"]
+members = ["crates/aether-core", "crates/aether-theme", "crates/aether-windows", "apps/desktop/src-tauri"]
 # `cargo test` without flags builds only the portable crates. The desktop shell
 # needs the Windows toolchain (or WebKitGTK on Linux): use `--workspace` for it.
-default-members = ["crates/aether-theme"]
+default-members = ["crates/aether-core", "crates/aether-theme", "crates/aether-windows"]
 
 [workspace.package]
 version = "0.1.0"

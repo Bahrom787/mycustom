@@ -59,6 +59,12 @@ jobs:
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       # Portable crates only: test binaries of a Tauri app lack the Windows app manifest.
       - run: cargo test --locked
+        env:
+          AETHER_REQUIRE_DESKTOP: '1'
+      # Shows what the real-desktop test did: monitors found, fit, restore report.
+      - run: cargo test -p aether-windows --test desktop --locked -- --nocapture
+        env:
+          AETHER_REQUIRE_DESKTOP: '1'
       - run: pnpm --filter @aether/desktop tauri build
       - uses: actions/upload-artifact@v4
         with:
