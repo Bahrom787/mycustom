@@ -1,0 +1,68 @@
+# Input of XcodeGen (https://github.com/yonaskolb/XcodeGen).
+# The Xcode project is generated from this file and is not committed:
+#   brew install xcodegen && xcodegen generate
+name: AetherCustom
+
+options:
+  bundleIdPrefix: app.aethercustom
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+
+packages:
+  AetherKit:
+    path: ../AetherKit
+
+schemes:
+  AetherCustom:
+    build:
+      targets:
+        AetherCustom: all
+    run:
+      config: Debug
+
+targets:
+  AetherCustom:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+      - Resources
+    dependencies:
+      - package: AetherKit
+        product: AetherDesign
+      - package: AetherKit
+        product: AetherTheme
+      - package: AetherKit
+        product: AetherWallpaper
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: AETHER
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [en, ru]
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        ITSAppUsesNonExemptEncryption: false
+        NSPhotoLibraryAddUsageDescription: >-
+          AETHER Custom saves the wallpaper you choose to Photos so that you can set it in
+          Settings. The app cannot see your photos.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.aethercustom.ios
+        PRODUCT_NAME: AetherCustom
+        MARKETING_VERSION: 0.1.0
+        CURRENT_PROJECT_VERSION: 1
+        SWIFT_VERSION: "5.9"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: false

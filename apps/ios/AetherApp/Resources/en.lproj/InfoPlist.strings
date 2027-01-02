@@ -1,0 +1,4 @@
+/* Texts that iOS shows on the app's behalf. */
+
+"CFBundleDisplayName" = "AETHER";
+"NSPhotoLibraryAddUsageDescription" = "AETHER Custom saves the wallpaper you choose to Photos so that you can set it in Settings. The app cannot see your photos.";
