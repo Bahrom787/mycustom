@@ -44,6 +44,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "aether-windows"
+version = "0.1.0"
+dependencies = [
+ "aether-core",
+ "image",
+ "tempfile",
+ "windows",
+]
+
+[[package]]
 name = "aho-corasick"
 version = "1.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
