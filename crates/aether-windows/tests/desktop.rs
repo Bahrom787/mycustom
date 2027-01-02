@@ -40,6 +40,11 @@ fn applies_a_wallpaper_and_restores_the_original_desktop() {
     let backend = backend.as_ref();
     let before = record(backend);
     if before.wallpapers.is_empty() {
+        // CI sets this so that a runner without a desktop cannot pass silently.
+        assert!(
+            std::env::var_os("AETHER_REQUIRE_DESKTOP").is_none(),
+            "AETHER_REQUIRE_DESKTOP is set but this session has no monitors"
+        );
         eprintln!("skipped: this session has no monitors attached to a desktop");
         return;
     }
