@@ -49,10 +49,11 @@ fn applies_a_wallpaper_and_restores_the_original_desktop() {
         return;
     }
     eprintln!(
-        "monitors: {}, fit: {:?}, colour: {:#08x}",
+        "monitors: {}, fit: {:?}, colour: {:#08x}, slideshow: {}",
         before.wallpapers.len(),
         before.fit,
-        before.color
+        before.color,
+        backend.slideshow_active().expect("slideshow status")
     );
 
     let root = tempfile::tempdir().expect("temporary folder");

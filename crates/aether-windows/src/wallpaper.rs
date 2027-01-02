@@ -10,8 +10,8 @@ use windows::Win32::System::Com::{
     COINIT_APARTMENTTHREADED,
 };
 use windows::Win32::UI::Shell::{
-    DesktopWallpaper, IDesktopWallpaper, DESKTOP_WALLPAPER_POSITION, DSS_ENABLED, DWPOS_CENTER,
-    DWPOS_FILL, DWPOS_FIT, DWPOS_SPAN, DWPOS_STRETCH, DWPOS_TILE,
+    DesktopWallpaper, IDesktopWallpaper, DESKTOP_WALLPAPER_POSITION, DSS_ENABLED, DSS_SLIDESHOW,
+    DWPOS_CENTER, DWPOS_FILL, DWPOS_FIT, DWPOS_SPAN, DWPOS_STRETCH, DWPOS_TILE,
 };
 
 /// Keeps COM initialised on this thread for as long as the value lives.
@@ -181,6 +181,8 @@ impl DesktopBackend for WindowsDesktop {
     fn slideshow_active(&self) -> Result<bool> {
         // SAFETY: valid interface.
         let status = unsafe { self.wallpaper.GetStatus() }.map_err(desktop_error)?;
-        Ok(status.0 & DSS_ENABLED.0 != 0)
+        // DSS_ENABLED only says slideshows are allowed; DSS_SLIDESHOW says one is set up.
+        let running = DSS_ENABLED.0 | DSS_SLIDESHOW.0;
+        Ok(status.0 & running == running)
     }
 }
