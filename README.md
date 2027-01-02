@@ -46,6 +46,7 @@ cd apps/ios/AetherKit && swift test
 ```
 apps/desktop          Windows-приложение: React + Tauri 2
 apps/ios/AetherKit    Swift-пакет iOS-приложения
+apps/ios/AetherApp    Приложение для iPhone и iPad (SwiftUI)
 packages/             design-tokens, ui, i18n, theme-format
 crates/aether-theme   Валидатор тем на Rust
 fixtures/             Общие примеры тем для TypeScript, Rust и Swift
