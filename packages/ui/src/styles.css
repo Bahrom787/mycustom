@@ -177,7 +177,8 @@ p {
 }
 
 .ae-segmented__option {
-  flex: 1 1 auto;
+  /* Options keep their own width, so a wrapped second row lines up from the left. */
+  flex: 0 1 auto;
   min-height: calc(var(--ae-min-target) - 8px);
   padding: 0 var(--ae-space-4);
   border: 0;

@@ -16,6 +16,7 @@
     "@aether/i18n": "workspace:*",
     "@aether/ui": "workspace:*",
     "@fontsource-variable/onest": "^6.0.1",
+    "@tauri-apps/api": "^2.13.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zod": "^4.6.7"

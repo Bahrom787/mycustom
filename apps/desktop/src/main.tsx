@@ -7,6 +7,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
 import { App } from './App';
+import { desktopApi } from './desktop/api';
 import { browserStorage } from './settings/settings';
 
 const root = document.getElementById('root');
@@ -14,6 +15,6 @@ if (!root) throw new Error('index.html has no #root element.');
 
 createRoot(root).render(
   <StrictMode>
-    <App storage={browserStorage()} systemLanguages={navigator.languages} />
+    <App storage={browserStorage()} systemLanguages={navigator.languages} desktop={desktopApi()} />
   </StrictMode>,
 );
