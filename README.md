@@ -9,6 +9,7 @@
 
 ## Документы
 
+- [docs/RUNNING.md](docs/RUNNING.md) — как запустить на ПК и на iPhone.
 - [SPECIFICATION.md](SPECIFICATION.md) — что должно получиться.
 - [ROADMAP.md](ROADMAP.md) — этапы, критерии готовности, что сделано и чем проверено.
 - [docs/PLATFORM_LIMITATIONS.md](docs/PLATFORM_LIMITATIONS.md) — чего не позволяют Windows и iOS.
