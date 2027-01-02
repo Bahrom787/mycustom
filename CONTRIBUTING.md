@@ -9,6 +9,7 @@
 | Rust | stable, 1.85 или новее | Оболочка Windows и валидатор тем |
 | Visual Studio Build Tools (C++) | 2022 | Сборка Tauri на Windows |
 | Xcode | 15 или новее, только macOS | Swift-пакет и iOS-приложение |
+| WebKitGTK 4.1, GTK 3 (dev-пакеты) | только Linux | Проверка оболочки Tauri на Linux: `apt install libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev` |
 
 ## Команды
 
@@ -18,8 +19,8 @@ pnpm check            # форматирование, линтер, типы, т
 pnpm tokens           # пересоздать CSS и Swift из дизайн-токенов
 pnpm dev              # интерфейс в браузере: http://localhost:1420
 
-cargo test            # переносимые крейты, на любой ОС
-cargo clippy --all-targets -- -D warnings
+cargo test            # ядро и валидатор тем на любой ОС; на Windows — ещё тест настоящих обоев
+cargo clippy --workspace --all-targets -- -D warnings   # с оболочкой; сначала pnpm build
 cargo fmt --all
 
 # Только Windows

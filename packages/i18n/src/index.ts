@@ -30,9 +30,19 @@ export function detectLocale(preferred: readonly string[]): Locale {
   return 'en';
 }
 
-export type Translate = (key: MessageKey) => string;
+/** Values for `{name}` placeholders in a message. */
+export type MessageValues = Record<string, string | number>;
+
+export type Translate = (key: MessageKey, values?: MessageValues) => string;
+
+/** Replaces `{name}` placeholders. Unknown placeholders are left as they are. */
+export function format(template: string, values: MessageValues = {}): string {
+  return template.replace(/\{(\w+)\}/g, (match, name: string) =>
+    name in values ? String(values[name]) : match,
+  );
+}
 
 export function createTranslator(locale: Locale): Translate {
   const catalogue = catalogues[locale];
-  return (key) => catalogue[key];
+  return (key, values) => format(catalogue[key], values);
 }

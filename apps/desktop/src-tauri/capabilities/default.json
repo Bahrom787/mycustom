@@ -1,7 +1,15 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Stage 1 grants the interface no access to the system.",
+  "description": "The interface may manage the wallpaper library and hear about files dropped on the window. No file system, shell or network access.",
   "windows": ["main"],
-  "permissions": []
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "allow-library-state",
+    "allow-library-import-dialog",
+    "allow-library-remove",
+    "allow-wallpaper-apply",
+    "allow-wallpaper-restore"
+  ]
 }
