@@ -2,10 +2,9 @@ import Foundation
 
 /// The manifest of an AETHER theme (format version 1). See `docs/THEME_FORMAT.md`.
 ///
-/// This type is the data model only. It does not yet enforce the validation
-/// rules that the TypeScript and Rust readers enforce (unknown fields, asset
-/// paths, size limits). Until the Swift validator lands in stage 6, decode
-/// only manifests that ship with the app or were validated by another reader.
+/// This type is the data model only. Read a manifest that comes from outside
+/// the app with `ThemeManifest.parse(_:)`, which enforces the same rules as the
+/// TypeScript and Rust readers (unknown fields, asset paths, size limits).
 public struct ThemeManifest: Decodable, Equatable, Sendable {
     public static let supportedFormat = "aether.theme"
     public static let supportedFormatVersion = 1
@@ -138,6 +137,9 @@ public enum ThemeManifestError: Error, Equatable {
 
 public extension ThemeManifest {
     /// Decodes a `manifest.json`, refusing other formats and format versions.
+    ///
+    /// This checks the format header only. Use `parse(_:)` for anything that
+    /// does not ship with the app.
     static func decode(from data: Data) throws -> ThemeManifest {
         struct Header: Decodable {
             let format: String?
