@@ -18,6 +18,9 @@ apps/desktop/src-tauri/WixTools/
 DerivedData/
 *.xcuserstate
 xcuserdata/
+# Generated from apps/ios/AetherApp/project.yml by XcodeGen
+apps/ios/AetherApp/*.xcodeproj/
+apps/ios/AetherApp/Info.plist
 
 # Secrets and local configuration — never commit these
 .env

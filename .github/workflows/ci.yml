@@ -75,10 +75,23 @@ jobs:
           if-no-files-found: error
 
   ios:
-    name: macOS (Swift package)
+    name: macOS (Swift package and iOS app)
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - run: swift --version
       - run: swift test
         working-directory: apps/ios/AetherKit
+      # The Xcode project is generated, not committed. See apps/ios/AetherApp/project.yml.
+      - run: brew install xcodegen
+      - run: xcodegen generate
+        working-directory: apps/ios/AetherApp
+      # No Apple account in CI: build for the simulator and skip code signing.
+      - run: >-
+          xcodebuild build
+          -project AetherCustom.xcodeproj
+          -scheme AetherCustom
+          -configuration Debug
+          -destination 'generic/platform=iOS Simulator'
+          CODE_SIGNING_ALLOWED=NO
+        working-directory: apps/ios/AetherApp

@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | TypeScript | `packages/theme-format` | Полная проверка |
 | Rust | `crates/aether-theme` | Полная проверка |
-| Swift | `apps/ios/AetherKit/Sources/AetherTheme` | Пока только модель и проверка версии; полная проверка — этап 6 |
+| Swift | `apps/ios/AetherKit/Sources/AetherTheme` | Полная проверка (`ThemeManifest.parse`) |
 
 Все три читают одни и те же примеры из `fixtures/theme-manifests`. Файл
 `invalid.expected.json` задаёт, с каким кодом должен быть отклонён каждый неверный пример.

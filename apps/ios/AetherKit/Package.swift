@@ -9,11 +9,17 @@ let package = Package(
     products: [
         .library(name: "AetherDesign", targets: ["AetherDesign"]),
         .library(name: "AetherTheme", targets: ["AetherTheme"]),
+        .library(name: "AetherWallpaper", targets: ["AetherWallpaper"]),
     ],
     targets: [
         .target(name: "AetherDesign"),
         .target(name: "AetherTheme"),
+        .target(name: "AetherWallpaper", dependencies: ["AetherTheme"]),
         .testTarget(name: "AetherDesignTests", dependencies: ["AetherDesign"]),
         .testTarget(name: "AetherThemeTests", dependencies: ["AetherTheme"]),
+        .testTarget(
+            name: "AetherWallpaperTests",
+            dependencies: ["AetherWallpaper", "AetherTheme"]
+        ),
     ]
 )

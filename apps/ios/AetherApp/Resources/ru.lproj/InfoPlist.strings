@@ -1,0 +1,4 @@
+/* Texts that iOS shows on the app's behalf. */
+
+"CFBundleDisplayName" = "AETHER";
+"NSPhotoLibraryAddUsageDescription" = "AETHER Custom сохраняет выбранные обои в «Фото», чтобы вы установили их в Настройках. Приложение не видит ваши фотографии.";

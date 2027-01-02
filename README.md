@@ -9,6 +9,7 @@
 
 ## Документы
 
+- [docs/RUNNING.md](docs/RUNNING.md) — как запустить на ПК и на iPhone.
 - [SPECIFICATION.md](SPECIFICATION.md) — что должно получиться.
 - [ROADMAP.md](ROADMAP.md) — этапы, критерии готовности, что сделано и чем проверено.
 - [docs/PLATFORM_LIMITATIONS.md](docs/PLATFORM_LIMITATIONS.md) — чего не позволяют Windows и iOS.
@@ -46,6 +47,7 @@ cd apps/ios/AetherKit && swift test
 ```
 apps/desktop          Windows-приложение: React + Tauri 2
 apps/ios/AetherKit    Swift-пакет iOS-приложения
+apps/ios/AetherApp    Приложение для iPhone и iPad (SwiftUI)
 packages/             design-tokens, ui, i18n, theme-format
 crates/aether-core    Библиотека обоев, SQLite, обратимые изменения рабочего стола
 crates/aether-theme   Валидатор тем на Rust
