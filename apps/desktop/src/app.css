@@ -1,0 +1,194 @@
+/* ---------- Window layout ---------- */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ae-space-6);
+  padding: var(--ae-space-5);
+}
+
+.app__header,
+.app__main {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.app__wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ae-space-3);
+  font-size: var(--ae-type-title-size);
+  line-height: var(--ae-type-title-line);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.app__wordmark span {
+  color: var(--ae-color-text-secondary);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.app__main {
+  display: grid;
+  gap: var(--ae-space-6);
+  align-items: start;
+}
+
+@media (min-width: 720px) {
+  .app {
+    padding: var(--ae-space-7) var(--ae-space-8) var(--ae-space-8);
+  }
+}
+
+@media (min-width: 1000px) {
+  .app__main {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
+/* ---------- Logo ---------- */
+
+.logo {
+  flex: none;
+  letter-spacing: 0;
+}
+
+.logo__sun {
+  fill: var(--ae-color-accent);
+}
+
+.logo__pane {
+  fill: var(--ae-color-glass-tint);
+  stroke: var(--ae-color-control-border);
+  stroke-width: 1.5;
+}
+
+/* ---------- Settings ---------- */
+
+.settings__head {
+  display: grid;
+  gap: var(--ae-space-3);
+  max-width: 34rem;
+  margin-bottom: var(--ae-space-6);
+}
+
+.settings__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ae-space-4) var(--ae-space-5);
+  padding-top: var(--ae-space-5);
+  border-top: 1px solid var(--ae-color-separator);
+}
+
+/* ---------- Preview ---------- */
+
+.preview {
+  display: grid;
+  gap: var(--ae-space-5);
+}
+
+/* A small piece of desktop: a low sun and a cool light, seen through a glass card. */
+.preview__stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 260px;
+  padding: var(--ae-space-6);
+  overflow: hidden;
+  border: 1px solid var(--ae-color-separator);
+  border-radius: var(--ae-radius-card);
+  background: var(--ae-color-canvas);
+}
+
+.preview__stage::before,
+.preview__stage::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+}
+
+.preview__stage::before {
+  bottom: -70px;
+  left: -40px;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(
+    circle at 60% 35%,
+    var(--ae-color-accent-strong),
+    var(--ae-color-accent) 65%
+  );
+  animation: preview-sunrise 14s var(--ae-easing-standard) infinite alternate;
+}
+
+.preview__stage::after {
+  top: -80px;
+  right: -50px;
+  width: 190px;
+  height: 190px;
+  background: var(--ae-color-focus-ring);
+  opacity: 0.5;
+}
+
+[data-motion='reduced'] .preview__stage::before {
+  animation: none;
+}
+
+@keyframes preview-sunrise {
+  to {
+    transform: translate(46px, -34px);
+  }
+}
+
+.preview__card {
+  display: grid;
+  gap: var(--ae-space-1);
+  min-width: min(100%, 15rem);
+}
+
+.preview__date::first-letter {
+  text-transform: uppercase;
+}
+
+.preview__swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ae-space-4) var(--ae-space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.preview__swatches li {
+  display: flex;
+  align-items: center;
+  gap: var(--ae-space-3);
+}
+
+.preview__swatch {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--ae-color-control-border);
+  border-radius: 50%;
+}
+
+.preview__swatch--canvas {
+  background: var(--ae-color-canvas);
+}
+
+.preview__swatch--surface {
+  background: var(--ae-color-surface);
+}
+
+.preview__swatch--accent {
+  background: var(--ae-color-accent);
+}
+
+.preview__swatch--text {
+  background: var(--ae-color-text-primary);
+}

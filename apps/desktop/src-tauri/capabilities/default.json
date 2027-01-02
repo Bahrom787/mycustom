@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Stage 1 grants the interface no access to the system.",
+  "windows": ["main"],
+  "permissions": []
+}

@@ -1,0 +1,10 @@
+node_modules
+dist
+target
+pnpm-lock.yaml
+apps/desktop/src-tauri/gen
+apps/desktop/src-tauri/icons
+apps/ios
+packages/design-tokens/tokens.css
+*.md
+fixtures/theme-manifests/invalid
